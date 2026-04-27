@@ -1,0 +1,32 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "you-are-a-senior-full-stack", "you-are-a-senior-full-stack", "{4958CA85-5960-718D-DB14-8B1ABA7FFCF7}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "backend-template", "backend-template", "{C0374174-5FC1-CF0D-7DA0-268EE9E26A61}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VracLoadingExe", "you-are-a-senior-full-stack\backend-template\VracLoadingExe\VracLoadingExe.csproj", "{3A4A0DE9-776A-AF95-97BE-57BC1A5C588B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3A4A0DE9-776A-AF95-97BE-57BC1A5C588B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3A4A0DE9-776A-AF95-97BE-57BC1A5C588B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3A4A0DE9-776A-AF95-97BE-57BC1A5C588B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3A4A0DE9-776A-AF95-97BE-57BC1A5C588B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{C0374174-5FC1-CF0D-7DA0-268EE9E26A61} = {4958CA85-5960-718D-DB14-8B1ABA7FFCF7}
+		{3A4A0DE9-776A-AF95-97BE-57BC1A5C588B} = {C0374174-5FC1-CF0D-7DA0-268EE9E26A61}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {24A0BA0C-9983-4AC2-88F3-2D38B03CD118}
+	EndGlobalSection
+EndGlobal

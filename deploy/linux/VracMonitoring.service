@@ -1,0 +1,30 @@
+[Unit]
+Description=Vrac Monitoring Service
+Documentation=https://github.com/your-org/vrac-monitoring
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=vrac
+Group=vrac
+WorkingDirectory=/opt/vrac-monitoring
+ExecStart=/opt/vrac-monitoring/VracMonitoring
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=10
+
+# ASP.NET / runtime environment
+Environment=ASPNETCORE_ENVIRONMENT=Production
+Environment=DOTNET_PRINT_TELEMETRY_MESSAGE=false
+
+# Optional: override port without editing appsettings.json
+# Environment=App__HttpPort=5005
+
+# Logs land in journald — view with: journalctl -u VracMonitoring -f
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=VracMonitoring
+
+[Install]
+WantedBy=multi-user.target

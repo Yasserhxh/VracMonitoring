@@ -1,0 +1,885 @@
+.monitoring-page {
+  display: grid;
+  gap: 22px;
+}
+
+.hero-panel,
+.toolbar-panel,
+.panel-card,
+.details-panel,
+.kpi-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-panel::before,
+.toolbar-panel::before,
+.panel-card::before,
+.details-panel::before,
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), transparent 24%);
+}
+
+.hero-panel {
+  padding: 26px 28px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  border-radius: 10px;
+  background:
+    linear-gradient(180deg, rgba(18, 28, 41, 0.94) 0%, rgba(14, 22, 33, 0.96) 100%);
+}
+
+.hero-panel__eyebrow,
+.panel-card__eyebrow {
+  margin-bottom: 6px;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero-panel__title,
+.panel-card__title {
+  margin-bottom: 8px;
+  color: var(--text-strong);
+  font-size: 1.35rem;
+}
+
+.hero-panel__description {
+  max-width: 720px;
+  color: var(--text-soft);
+}
+
+.hero-panel__meta,
+.panel-card__legend,
+.toolbar-panel__group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.toolbar-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 22px;
+  border-radius: 10px;
+  background:
+    linear-gradient(180deg, rgba(18, 28, 41, 0.94) 0%, rgba(14, 22, 33, 0.96) 100%);
+}
+
+.toolbar-pill {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 140px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(13, 22, 33, 0.6);
+}
+
+.toolbar-pill strong {
+  color: var(--text-strong);
+  font-size: 0.95rem;
+}
+
+.toolbar-pill__label {
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.toolbar-error {
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: rgba(209, 34, 34, 0.12);
+  border: 1px solid rgba(209, 34, 34, 0.32);
+  color: #8d1a1a;
+  font-size: 0.9rem;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.kpi-card {
+  padding: 18px;
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(18, 28, 41, 0.94) 0%, rgba(14, 22, 33, 0.96) 100%);
+}
+
+.kpi-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.kpi-card__title {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.kpi-card__value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.kpi-card__value {
+  color: var(--text-strong);
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.kpi-card__unit {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.kpi-card__subtitle {
+  margin-top: 10px;
+  color: var(--text-soft);
+  font-size: 0.88rem;
+}
+
+.progress-meter {
+  margin-top: 14px;
+  height: 10px;
+  border-radius: 2px;
+  background: rgba(93, 100, 109, 0.16);
+  overflow: hidden;
+}
+
+.progress-meter__bar {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #2ad14d, #16af35);
+  box-shadow: 0 0 10px rgba(31, 205, 67, 0.28);
+}
+
+.state-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+  background: linear-gradient(180deg, rgba(20, 29, 42, 0.92) 0%, rgba(13, 21, 31, 0.92) 100%);
+  font-size: 0.8rem;
+  color: var(--text-body);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.state-badge__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 12px currentColor;
+}
+
+.state-badge--success {
+  color: var(--success);
+}
+
+.state-badge--danger {
+  color: var(--danger);
+}
+
+.state-badge--warning {
+  color: var(--warning);
+}
+
+.state-badge--muted {
+  color: var(--muted-state);
+}
+
+.state-badge--info {
+  color: var(--accent);
+}
+
+.state-badge.is-pulsing {
+  animation: badgePulse 2s ease-in-out infinite;
+}
+
+.state-badge.is-blinking {
+  animation: badgeBlink 1.15s steps(2, end) infinite;
+}
+
+.monitoring-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(320px, 0.85fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.monitoring-main {
+  display: grid;
+  gap: 20px;
+}
+
+.panel-card,
+.details-panel {
+  padding: 20px;
+  border-radius: 10px;
+  background:
+    linear-gradient(180deg, rgba(18, 28, 41, 0.94) 0%, rgba(14, 22, 33, 0.96) 100%);
+}
+
+.panel-card__header,
+.details-panel__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.process-diagram {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid rgba(94, 101, 109, 0.35);
+  background: linear-gradient(180deg, #d6d9de 0%, #c7cbd1 100%);
+}
+
+.process-diagram svg,
+.process-diagram__image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.process-diagram--simple,
+.process-diagram--image {
+  aspect-ratio: 16 / 9;
+  background: #cfd3d7;
+}
+
+.process-diagram__image {
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.process-diagram__overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.scada-hotspot {
+  position: absolute;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  z-index: 3;
+}
+
+.scada-hotspot__frame {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(80, 140, 255, 0.18);
+  background: rgba(80, 140, 255, 0.03);
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.scada-hotspot:hover .scada-hotspot__frame,
+.scada-hotspot.is-selected .scada-hotspot__frame {
+  border-color: rgba(44, 117, 214, 0.94);
+  background: rgba(44, 117, 214, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.scada-hotspot__lamp {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(54, 58, 63, 0.52);
+}
+
+.scada-hotspot__lamp.state-running {
+  background: var(--success);
+  box-shadow: 0 0 10px rgba(31, 205, 67, 0.72);
+}
+
+.scada-hotspot__lamp.state-fault {
+  background: var(--danger);
+  box-shadow: 0 0 10px rgba(209, 34, 34, 0.62);
+  animation: badgeBlink 1s steps(2, end) infinite;
+}
+
+.scada-hotspot__lamp.state-stopped {
+  background: #8f949b;
+}
+
+.scada-hotspot__lamp.state-unknown {
+  background: var(--warning);
+}
+
+.process-tooltip {
+  position: absolute;
+  z-index: 20;
+  width: 260px;
+  padding: 14px 16px;
+  pointer-events: none;
+  border-radius: 6px;
+  border: 1px solid rgba(88, 117, 154, 0.34);
+  background:
+    linear-gradient(180deg, rgba(20, 30, 43, 0.97) 0%, rgba(12, 20, 31, 0.98) 100%);
+  box-shadow:
+    0 18px 36px rgba(5, 10, 18, 0.42),
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+}
+
+.process-tooltip__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: #f5f8fc;
+}
+
+.process-tooltip__header strong {
+  font-size: 1.02rem;
+  line-height: 1.2;
+  color: #f7fbff;
+}
+
+.process-tooltip p {
+  margin: 0 0 6px;
+  color: #c8d4e2;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.process-tooltip p:last-child {
+  margin-bottom: 0;
+}
+
+.panel-empty {
+  padding: 20px;
+  border-radius: 6px;
+  border: 1px dashed var(--border-subtle);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.alarm-list {
+  display: grid;
+  gap: 10px;
+}
+
+.alarm-list__item {
+  padding: 12px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(12, 20, 31, 0.82);
+}
+
+.alarm-list__meta,
+.alarm-list__content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.alarm-list__meta {
+  margin-bottom: 10px;
+}
+
+.alarm-list__timestamp,
+.alarm-list__equipment {
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.alarm-list__message {
+  color: #eef3f9;
+  font-size: 0.98rem;
+}
+
+.alarm-list__action {
+  min-width: 92px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(62, 151, 255, 0.34);
+  background: linear-gradient(180deg, rgba(62, 151, 255, 0.24) 0%, rgba(25, 61, 97, 0.52) 100%);
+  color: #f5faff;
+  cursor: pointer;
+}
+
+.alarm-list__action:hover {
+  border-color: rgba(98, 178, 255, 0.58);
+  background: linear-gradient(180deg, rgba(74, 165, 255, 0.34) 0%, rgba(25, 61, 97, 0.72) 100%);
+}
+
+.alarm-list__more {
+  padding: 8px 10px 2px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-align: right;
+}
+
+.details-panel {
+  position: sticky;
+  top: 102px;
+}
+
+.details-stack,
+.details-summary {
+  display: grid;
+  gap: 12px;
+}
+
+.details-stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(124, 143, 169, 0.1);
+}
+
+.details-stat strong,
+.details-summary strong {
+  color: var(--text-strong);
+}
+
+.details-stat__label,
+.details-summary__label,
+.details-panel__section-title {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.details-panel__section {
+  margin-top: 22px;
+}
+
+.details-alarm-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.details-alarm-list__item {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(12, 18, 28, 0.6);
+}
+
+.details-summary {
+  margin-top: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.details-summary > div {
+  padding: 14px;
+  border-radius: 6px;
+  background: rgba(13, 22, 33, 0.6);
+  border: 1px solid var(--border-subtle);
+}
+
+@keyframes badgePulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 rgba(80, 205, 137, 0);
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(80, 205, 137, 0.26);
+  }
+}
+
+@keyframes badgeBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes equipmentPulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 rgba(80, 205, 137, 0.1));
+  }
+  50% {
+    filter: drop-shadow(0 0 14px rgba(80, 205, 137, 0.4));
+  }
+}
+
+@keyframes equipmentFault {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 12px rgba(241, 65, 108, 0.2));
+    opacity: 1;
+  }
+  50% {
+    filter: drop-shadow(0 0 18px rgba(241, 65, 108, 0.62));
+    opacity: 0.55;
+  }
+}
+
+@keyframes flowRun {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+@media (max-width: 1450px) {
+  .kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1180px) {
+  .monitoring-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .details-panel {
+    position: static;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .hero-panel,
+  .toolbar-panel,
+  .panel-card,
+  .details-panel {
+    padding: 16px;
+  }
+
+  .hero-panel,
+  .toolbar-panel {
+    flex-direction: column;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .details-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .alarm-list__content,
+  .alarm-list__meta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 560px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Pinned equipment detail card ───────────────────────── */
+
+.equipment-detail-card {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  z-index: 25;
+  width: 280px;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(88, 117, 154, 0.38);
+  background: linear-gradient(180deg, rgba(18, 28, 42, 0.97) 0%, rgba(10, 18, 30, 0.98) 100%);
+  box-shadow: 0 20px 50px rgba(3, 8, 18, 0.55), 0 0 0 1px rgba(255,255,255,0.03) inset;
+}
+
+.equipment-detail-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(124, 143, 169, 0.12);
+}
+
+.equipment-detail-card__code {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.equipment-detail-card__name {
+  display: block;
+  color: var(--text-strong);
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.equipment-detail-card__close {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(124, 143, 169, 0.2);
+  border-radius: 4px;
+  background: rgba(255,255,255,0.04);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: background 120ms, color 120ms;
+}
+
+.equipment-detail-card__close:hover {
+  background: rgba(255,255,255,0.1);
+  color: var(--text-strong);
+}
+
+.equipment-detail-card__rows {
+  display: grid;
+  gap: 10px;
+}
+
+.equipment-detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.88rem;
+}
+
+.equipment-detail-row span {
+  color: var(--text-muted);
+}
+
+.equipment-detail-row strong {
+  color: var(--text-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Full-screen HMI mode ───────────────────────────────── */
+
+.hmi-fullscreen {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #0a1018;
+}
+
+.hmi-topbar {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hmi-topleft {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hmi-topbar__ts {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.process-diagram--fullscreen {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  border: none;
+  aspect-ratio: unset;
+  /* overlay is positioned by JS — allow it to overflow the diagram container edge */
+  overflow: visible;
+}
+
+.process-diagram--fullscreen .process-diagram__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* ── Mode toggle (Simulation / Live) ───────────────────────── */
+
+.hmi-mode-toggle {
+  display: flex;
+  align-items: center;
+  border-radius: 5px;
+  border: 1px solid rgba(88, 117, 154, 0.3);
+  overflow: hidden;
+}
+
+.hmi-mode-btn {
+  padding: 5px 14px;
+  border: 0;
+  background: rgba(14, 22, 33, 0.85);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 120ms, color 120ms;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.hmi-mode-btn + .hmi-mode-btn {
+  border-left: 1px solid rgba(88, 117, 154, 0.3);
+}
+
+.hmi-mode-btn:hover {
+  background: rgba(44, 117, 214, 0.15);
+  color: var(--text-body);
+}
+
+.hmi-mode-btn.is-active {
+  background: rgba(44, 117, 214, 0.28);
+  color: #a8cfff;
+  font-weight: 600;
+}
+
+/* ── PLC offline popup ──────────────────────────────────── */
+
+.plc-offline-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 9, 18, 0.72);
+  backdrop-filter: blur(3px);
+  animation: backdropFadeIn 220ms ease;
+}
+
+@keyframes backdropFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.plc-offline-popup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: min(480px, 90vw);
+  padding: 36px 32px 28px;
+  border-radius: 12px;
+  border: 1px solid rgba(209, 34, 34, 0.38);
+  background: linear-gradient(180deg, rgba(22, 12, 12, 0.98) 0%, rgba(14, 8, 8, 0.99) 100%);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    0 32px 64px rgba(0, 0, 0, 0.72),
+    0 0 60px rgba(209, 34, 34, 0.14);
+  animation: popupSlideIn 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes popupSlideIn {
+  from { opacity: 0; transform: translateY(-18px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0)     scale(1); }
+}
+
+.plc-offline-popup__icon {
+  font-size: 2.8rem;
+  color: var(--danger);
+  filter: drop-shadow(0 0 18px rgba(209, 34, 34, 0.52));
+  animation: badgeBlink 1.15s steps(2, end) infinite;
+}
+
+.plc-offline-popup__title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #f9d0d0;
+  letter-spacing: 0.03em;
+}
+
+.plc-offline-popup__message {
+  margin: 0;
+  color: #c8b8b8;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.plc-offline-popup__meta {
+  display: flex;
+  justify-content: center;
+}
+
+.plc-offline-popup__close {
+  margin-top: 8px;
+  padding: 10px 28px;
+  border-radius: 6px;
+  border: 1px solid rgba(209, 34, 34, 0.4);
+  background: rgba(209, 34, 34, 0.14);
+  color: #f9d0d0;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background 140ms, border-color 140ms;
+}
+
+.plc-offline-popup__close:hover {
+  background: rgba(209, 34, 34, 0.28);
+  border-color: rgba(209, 34, 34, 0.65);
+}
